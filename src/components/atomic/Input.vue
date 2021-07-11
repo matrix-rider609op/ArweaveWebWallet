@@ -1,25 +1,19 @@
 <template>
 	<div class="input" :class="{ focus }">
-		<div class="icon-container">
-			<div class="icon-background">
-				<img class="icon no-select" :src="icon" draggable="false">
-			</div>
-		</div>
+		<Icon :icon="icon" />
 		<input class="text" v-model="model" :placeholder="placeholder" :autocomplete="autocomplete || 'off'" @focus="focus = true" @blur="focus = false">
-		<div v-for="action in actions" class="icon-container" @click="action.function" :key="action.icon">
-			<div class="icon-background">
-				<img class="icon no-select" :src="icon" draggable="false">
-			</div>
-		</div>
+		<Icon v-for="action in actions" :key="action.icon" :icon="action.icon" @click="action.function" />
 	</div>
 </template>
 
 
 
 <script>
+import Icon from '@/components/atomic/Icon.vue'
 import { computed, ref, watch } from 'vue'
 
 export default {
+	components: { Icon },
 	props: ['modelValue', 'icon', 'placeholder', 'actions', 'autocomplete', 'mask'],
 	setup (props, { emit }) {
 		const model = computed({
@@ -55,30 +49,8 @@ export default {
 	box-shadow: 0 0 10px 0 #ffffff11;
 }
 
-.icon-container {
-	flex: 0 0 auto;
-	height: 3em;
-	width: 3em;
-	border-radius: inherit;
-	padding: 3px;
-}
-
-.icon-background {
-	width: 100%;
-	height: 100%;
-	/* background: var(--background2); */
-	border-radius: inherit;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-}
-
 .icon {
-	width: 1.4em;
-	height: 1.4em;
-	object-fit: contain;
 	opacity: var(--element-secondary-opacity);
-	transition: 0.3s ease;
 }
 
 .focus .icon {
