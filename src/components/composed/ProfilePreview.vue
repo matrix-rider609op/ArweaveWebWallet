@@ -1,5 +1,5 @@
 <template>
-	<div class="row flex-column" style="align-items: center;">
+	<div class="profile-preview flex-column row" style="align-items: center;">
 		<div class="address-icon-margin">
 			<AddressIcon :address="wallet.key" />
 		</div>
